@@ -1,0 +1,6 @@
+{
+  "name": "Rhyme Studio",
+  "description": "A phonetic songwriting workspace with an indexed 124,082-word CMU pronunciation lexicon, phrase-level rhyme verification, and Gemini-assisted multiword discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

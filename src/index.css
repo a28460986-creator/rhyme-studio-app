@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0b0f14;
+  --color-surface: #11171f;
+  --color-surface-elevated: #161e29;
+  --color-line: #232f3e;
+  --color-line-strong: #324256;
+  --color-ink: #eef2f6;
+  --color-ink-muted: #8f9fb0;
+  --color-ink-subtle: #647587;
+  --color-accent: #6aa9ff;
+  --color-accent-hover: #85b8ff;
+  --color-exact: #6aa9ff;
+  --color-near: #5dd39e;
+  --color-multi: #b892ff;
+  --color-partial: #e5c15d;
+  --color-unconfirmed: #8f9fb0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(106, 169, 255, 0.28);
+    color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Overhead song stack: crisp when scrolled to top or short; softly fades only when older bars scroll upward */
+.overhead-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(143, 159, 176, 0.25) transparent;
+}
+
+.overhead-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.overhead-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overhead-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(143, 159, 176, 0.25);
+  border-radius: 999px;
+}
+
+.overhead-fade-active {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 22px,
+    #000000 54px,
+    #000000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 22px,
+    #000000 54px,
+    #000000 100%
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom-up compositor-only entrance for live floating bar suggestions */
+@keyframes floatUpSuggestion {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-float-up {
+  animation: floatUpSuggestion 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle settle when a newly tapped bar lands inside the overhead stack */
+@keyframes settleOverheadBar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-settle-bar {
+  animation: settleOverheadBar 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
